@@ -1,0 +1,730 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Escrito con Luz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: visor interactivo → datos en mosaico → tira de película → laboratorio → composición → maestros → mitos → quiz */
+:root{
+  --bg:#eef1f9; --surface:#ffffff; --surface2:#e2e7f5; --ink:#17223b; --muted:#4f5d7c; --line:rgba(23,34,59,.13);
+  --blue:#3a5cc4; --gold:#f2a541; --coral:#e9685f; --teal:#17847b; --on-accent:#17223b;
+  --glow1:rgba(242,165,65,.28); --glow2:rgba(233,104,95,.18); --shadow:0 18px 44px -22px rgba(30,45,95,.38);
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1526; --surface:#172039; --surface2:#222d4d; --ink:#ebf0ff; --muted:#a3b0d2; --line:rgba(220,230,255,.13);
+  --blue:#8ea9ff; --gold:#ffc266; --coral:#ff918a; --teal:#5fd0c3; --on-accent:#121a30;
+  --glow1:rgba(110,130,255,.22); --glow2:rgba(255,125,160,.14); --shadow:0 18px 44px -22px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1526; --surface:#172039; --surface2:#222d4d; --ink:#ebf0ff; --muted:#a3b0d2; --line:rgba(220,230,255,.13);
+  --blue:#8ea9ff; --gold:#ffc266; --coral:#ff918a; --teal:#5fd0c3; --on-accent:#121a30;
+  --glow1:rgba(110,130,255,.22); --glow2:rgba(255,125,160,.14); --shadow:0 18px 44px -22px rgba(0,0,0,.7); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;transition:background .6s,color .6s}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 50vmax at 8% 4%,var(--glow1),transparent 65%),radial-gradient(55vmax 50vmax at 96% 40%,var(--glow2),transparent 65%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3.3rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(56px,9vw,110px) 0;scroll-margin-top:60px}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.head p{color:var(--muted);max-width:60ch;font-size:1.05rem}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:10px 18px;font-weight:600;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.primary{background:var(--gold);border-color:transparent;color:var(--on-accent)}
+
+/* Navegación */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand i{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--gold),var(--coral),var(--blue),var(--teal),var(--gold));-webkit-mask:radial-gradient(circle,transparent 4px,#000 5px);mask:radial-gradient(circle,transparent 4px,#000 5px);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;padding:6px 11px;border-radius:99px;white-space:nowrap;transition:background .3s,color .3s}
+nav a:hover,nav a.on{background:var(--surface2);color:var(--ink)}
+#themeBtn{display:flex;align-items:center;gap:8px;padding:7px 13px;font-size:.85rem;white-space:nowrap}
+#themeBtn b{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);transition:.5s}
+#progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--blue),var(--coral),var(--gold))}
+
+/* Hero */
+.hero{padding-block:clamp(28px,5vw,56px) 0}
+.hero-top{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:end;margin-bottom:24px}
+h1{font-size:clamp(3rem,10vw,7.4rem);font-weight:800;line-height:.9;letter-spacing:-.045em}
+h1 span{display:block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+h1 span+span{animation-delay:.14s;background:linear-gradient(100deg,var(--coral),var(--gold) 35%,var(--blue) 70%,var(--coral));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s .14s cubic-bezier(.2,.8,.2,1) both,sheen 9s linear infinite;padding-bottom:.08em}
+@keyframes rise{from{transform:translateY(40px);opacity:0;filter:blur(14px)}to{transform:none;opacity:1;filter:blur(0)}}
+@keyframes sheen{to{background-position:-220% 0}}
+.lead{font-size:1.12rem;color:var(--muted);max-width:46ch;animation:rise 1s .28s both}
+.viewfinder{position:relative;aspect-ratio:16/8.2;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);cursor:crosshair;touch-action:pan-y;background:#35406e;--x:62%;--y:55%;--r:120px;isolation:isolate}
+.viewfinder canvas{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.04)}
+#heroBlur{filter:blur(9px) saturate(.92)}
+#heroSharp{-webkit-mask:radial-gradient(circle at var(--x) var(--y),#000 calc(var(--r)*.65),transparent calc(var(--r)*1.35));mask:radial-gradient(circle at var(--x) var(--y),#000 calc(var(--r)*.65),transparent calc(var(--r)*1.35))}
+.focusbox{position:absolute;left:var(--x);top:var(--y);width:76px;height:56px;margin:-28px 0 0 -38px;pointer-events:none;
+  --c:#fff;background:linear-gradient(var(--c),var(--c)) 0 0/16px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 16px,linear-gradient(var(--c),var(--c)) 100% 0/16px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 16px,linear-gradient(var(--c),var(--c)) 0 100%/16px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 16px,linear-gradient(var(--c),var(--c)) 100% 100%/16px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 16px;background-repeat:no-repeat;filter:drop-shadow(0 0 3px rgba(0,0,0,.5));transition:transform .2s}
+.focusbox.lock{--c:#7dffb2;transform:scale(.8)}
+.hud{position:absolute;inset:14px;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font:500 .78rem var(--mono);text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.hud>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff6a5f;margin-right:7px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+#shutter{pointer-events:auto;width:66px;height:66px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.18);padding:5px;position:absolute;left:50%;bottom:0;transform:translateX(-50%);transition:transform .2s}
+#shutter::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .15s,background .2s}
+#shutter:hover::after{background:var(--gold)}
+#shutter:active::after{transform:scale(.78)}
+.curtain{position:absolute;left:0;right:0;height:51%;background:#080b14;pointer-events:none;z-index:3;transform:scaleY(0)}
+.curtain.t{top:0;transform-origin:top}.curtain.b{bottom:0;transform-origin:bottom}
+.fire .curtain{animation:curtain .36s ease-in-out}
+@keyframes curtain{45%,55%{transform:scaleY(1)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.fire .flash{animation:flash .7s .28s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.rollbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.rollbar p{color:var(--muted);font-size:.93rem}
+.roll{display:flex;gap:18px;overflow-x:auto;padding:16px 6px 22px;min-height:168px}
+.polaroid{flex:0 0 150px;border:0;padding:8px 8px 6px;background:#fbfcff;color:#1d2742;border-radius:6px;box-shadow:var(--shadow);transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.polaroid:hover{transform:rotate(0) translateY(-8px) scale(1.06)}
+.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.polaroid span{display:block;font:.68rem var(--mono);margin-top:5px}
+.polaroid.new{animation:drop .7s cubic-bezier(.2,1.3,.4,1)}
+.polaroid.new img{animation:develop 3.2s ease-out}
+@keyframes drop{from{transform:translateY(-70px) rotate(-14deg) scale(1.2);opacity:0}}
+@keyframes develop{0%{filter:brightness(2.6) contrast(.2) saturate(0)}50%{filter:brightness(1.5) contrast(.7) sepia(.7)}100%{filter:none}}
+
+/* Datos */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;overflow:hidden;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .4s cubic-bezier(.2,.9,.3,1.3),box-shadow .4s}
+button.card{display:flex;flex-direction:column;gap:10px;--rx:0deg;--ry:0deg}
+button.card:hover{transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);box-shadow:var(--shadow)}
+button.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),var(--glow1),transparent 70%)}
+button.card:hover::after{opacity:1}
+.big{font:800 clamp(2rem,3.6vw,2.9rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.card small{color:var(--muted);font-size:.93rem;line-height:1.45}
+.more{margin-top:auto;font-weight:600;font-size:.85rem;color:var(--blue)}
+.live{grid-column:span 4;background:linear-gradient(115deg,#26356e,#5a4b94 52%,#b85d7c);color:#fff;border:0;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:32px}
+.live .big{font-size:clamp(2.3rem,8vw,5.4rem);margin-bottom:10px}
+.live p{opacity:.9;max-width:34ch}
+.bento button .big{font-size:clamp(1.8rem,3.1vw,2.5rem);white-space:nowrap}
+.c-gold .big{color:var(--coral)}.c-blue .big{color:var(--blue)}.c-teal .big{color:var(--teal)}
+
+/* Tira de película */
+.film-ctrl{display:flex;gap:10px;margin-bottom:16px}
+.film{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#111627;border-radius:18px;padding:34px 12px;position:relative;cursor:grab;scrollbar-width:thin}
+.film.drag{cursor:grabbing;scroll-snap-type:none}
+.frame{flex:0 0 244px;scroll-snap-align:start;border:0;background:none;padding:0 7px;position:relative;text-align:left;color:#fff}
+.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;height:13px;background:repeating-linear-gradient(90deg,transparent 0 7px,#e9edf8 7px 17px,transparent 17px 24.4px);opacity:.85}
+.frame::before{top:-23px}.frame::after{bottom:-23px}
+.frame>div{height:230px;border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,hsl(var(--h) 52% 46%),hsl(calc(var(--h) + 45) 48% 24%));filter:saturate(.8);transition:transform .4s,filter .4s}
+.frame:hover>div,.frame:focus-visible>div{transform:scale(1.045);filter:saturate(1.25)}
+.frame b{font:800 2.9rem/1 var(--display)}
+.frame span{font-weight:600;line-height:1.3}
+.frame em{font:normal .7rem var(--mono);color:#ffc266;display:block;margin-bottom:6px}
+
+/* Laboratorio */
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
+.stage{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#27315c;box-shadow:var(--shadow);isolation:isolate}
+.exposed{position:absolute;inset:0;transition:filter .45s}
+.exposed canvas{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.05);transition:filter .45s}
+.exposed canvas#spin{transition:filter .45s}
+#noise{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay;opacity:0;transition:opacity .4s;image-rendering:pixelated}
+#blown{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0;transition:opacity .45s}
+.readout{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-around;gap:6px;background:rgba(9,13,28,.74);color:#fff;border-radius:12px;padding:9px;font:500 .8rem var(--mono)}
+.panel{display:flex;flex-direction:column;gap:18px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;gap:10px}
+.ctl output{font-family:var(--mono);color:var(--blue)}
+.ctl small{display:block}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px;cursor:pointer}
+.iris-row{display:flex;align-items:center;gap:16px}
+#iris{width:92px;height:92px;flex:none}
+.meter{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,#27315c,#5668a8 28%,var(--teal) 50%,#f6d58a 72%,#fff8e6);border:1px solid var(--line)}
+.meter i{position:absolute;top:-6px;width:6px;height:22px;margin-left:-3px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 2px var(--surface);left:50%;transition:left .45s cubic-bezier(.3,1.5,.5,1)}
+#verdict{font-weight:600;min-height:1.6em}
+.missions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.mission{border:1.5px dashed var(--line);border-radius:16px;padding:16px;font-size:.92rem;transition:.45s;background:var(--surface)}
+.mission b{display:block;margin-bottom:4px}
+.mission span{color:var(--muted)}
+.mission.done{border:1.5px solid var(--teal);transform:translateY(-4px);box-shadow:var(--shadow)}
+.mission.done b::after{content:" ✓ logrado";color:var(--teal)}
+
+/* Composición */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.comp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+#compStage{position:relative;aspect-ratio:809/500;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+#compStage svg{position:absolute;inset:0;width:100%;height:100%;animation:fade .7s}
+@keyframes fade{from{opacity:0;transform:scale(1.05)}}
+#compStage .guide{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.6s .25s ease both;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+@keyframes draw{from{stroke-dashoffset:1}}
+#compStage.noguide .guides{opacity:0}
+.guides{transition:opacity .4s}
+#compText{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+#compText p{color:var(--muted)}
+
+/* Maestros */
+.masters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+button.master{padding:0;gap:0}
+.art{height:150px;display:grid;place-items:center;position:relative;overflow:hidden;background:hsl(var(--h) 50% 38%)}
+.art::before{content:"";position:absolute;width:320px;height:320px;background:repeating-conic-gradient(from 0deg,hsl(var(--h) 65% 62% / .55) 0 25.7deg,hsl(calc(var(--h) + 40) 55% 30% / .7) 25.7deg 51.4deg);border-radius:50%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.master:hover .art::before{transform:rotate(77deg) scale(1.15)}
+.art b{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#fbfcff;color:#1d2742;font:800 1.5rem var(--display);box-shadow:0 0 0 8px rgba(255,255,255,.22);transition:box-shadow .5s}
+.master:hover .art b{box-shadow:0 0 0 16px rgba(255,255,255,.18)}
+.master .txt{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px}
+
+/* Mitos */
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flip{border:0;background:none;padding:0;perspective:1100px;text-align:left}
+.flip>span{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.25,.4,1);height:100%}
+.flip[aria-pressed="true"]>span{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:210px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);background:var(--surface)}
+.face.front{font:700 1.35rem/1.25 var(--display)}
+.face.front em{font:normal 500 .82rem var(--body);color:var(--muted)}
+.face.back{transform:rotateY(180deg);background:var(--surface2)}
+.face.back strong{font:800 1.3rem var(--display);color:var(--teal)}
+
+/* Quiz */
+.quiz{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,36px)}
+.qbar{height:8px;background:var(--surface2);border-radius:9px;overflow:hidden;margin:10px 0 24px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--coral),var(--gold));transition:width .6s cubic-bezier(.3,1.2,.5,1);width:0}
+#qbody{animation:slide .5s}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+.opts{display:grid;gap:10px;margin:20px 0}
+.opts button{text-align:left;border-radius:14px}
+.opts button:disabled{cursor:default;transform:none;box-shadow:none}
+.opts .ok{border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 18%,var(--surface))}
+.opts .no{border:2px solid var(--coral);background:color-mix(in srgb,var(--coral) 18%,var(--surface));animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+footer{margin-top:90px;border-top:1px solid var(--line);padding-block:32px 40px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--blue)}
+footer ul{padding-left:18px;margin:8px 0 18px}
+
+/* Modal */
+dialog{border:0;padding:0;border-radius:26px;width:min(620px,calc(100vw - 32px));max-height:min(86vh,86dvh);background:var(--surface);color:var(--ink);box-shadow:0 40px 90px -20px rgba(0,0,0,.55);overflow:auto}
+dialog[open]{animation:pop .5s cubic-bezier(.2,1.2,.35,1)}
+dialog::backdrop{background:rgba(10,15,34,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog.closing{animation:out .24s ease forwards}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.9)}}
+@keyframes out{to{opacity:0;transform:translateY(24px) scale(.95)}}
+.m-top{padding:34px 28px 24px;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 52% 40%),hsl(calc(var(--h) + 55) 46% 28%));position:relative}
+.m-top .big{display:block;margin-bottom:8px}
+.m-top h3{font-size:1.6rem;padding-right:20px}
+.m-body{padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.m-body .tip{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.m-body img{width:100%;border-radius:12px}
+.m-nav{display:flex;justify-content:space-between;gap:10px;padding:0 28px 24px}
+#close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:1.3rem;line-height:1;z-index:2;transition:.3s}
+#close:hover{background:rgba(255,255,255,.4);transform:rotate(90deg)}
+
+.reveal{animation:reveal .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{opacity:.05;transform:translateY(44px)}}
+
+@media (max-width:960px){
+  .bento{grid-template-columns:repeat(2,1fr)}.live{grid-column:span 2}
+  .lab,.comp,.hero-top{grid-template-columns:minmax(0,1fr)}
+  .missions,.masters,.flips{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .bento,.missions,.masters,.flips{grid-template-columns:minmax(0,1fr)}.live{grid-column:span 1;padding:24px}
+  .viewfinder{aspect-ratio:4/5;--r:90px}
+  header .wrap{flex-wrap:wrap;gap:6px 10px}
+  #themeBtn{margin-left:auto}
+  nav{order:3;width:100%;margin:0}
+  section{scroll-margin-top:100px}
+  .readout{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>Escrito con Luz</div>
+    <nav aria-label="Secciones">
+      <a href="#datos">Datos</a><a href="#historia">Historia</a><a href="#laboratorio">Laboratorio</a><a href="#composicion">Composición</a><a href="#maestros">Maestros</a><a href="#mitos">Mitos</a><a href="#reto">Reto</a>
+    </nav>
+    <button class="btn" id="themeBtn" type="button"><b></b><span>Hora azul</span></button>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <h1><span>Escrito</span><span>con luz</span></h1>
+      <p class="lead">«Fotografía» viene del griego <em>phōs</em> (luz) y <em>graphé</em> (escritura o dibujo). Mueve el cursor o tu dedo para enfocar y presiona el botón blanco para tomar tu primera foto.</p>
+    </div>
+    <div class="viewfinder" id="vf">
+      <canvas id="heroBlur" aria-hidden="true"></canvas>
+      <canvas id="heroSharp" role="img" aria-label="Paisaje ilustrado con montañas, un lago, globos aerostáticos y un fotógrafo"></canvas>
+      <div class="focusbox" id="fbox"></div>
+      <div class="curtain t"></div><div class="curtain b"></div><div class="flash"></div>
+      <div class="hud">
+        <div><span><span class="dot"></span>EN VIVO</span><span id="shots">36 disponibles</span></div>
+        <div style="position:relative;min-height:66px;align-items:flex-end">
+          <span>f/1.8<br>1/500</span>
+          <button id="shutter" type="button" aria-label="Tomar foto"></button>
+          <span style="text-align:right">ISO 100<br>50 mm</span>
+        </div>
+      </div>
+    </div>
+    <div class="rollbar">
+      <p>Tu carrete. Toca una foto para verla en grande.</p>
+      <button class="btn" id="sound" type="button" aria-pressed="true">Sonido: sí</button>
+    </div>
+    <div class="roll" id="roll" aria-live="polite"></div>
+  </div>
+
+  <section id="datos">
+    <div class="head"><h2>Datos que deslumbran</h2><p>Cada tarjeta guarda una historia. Ábrela para conocerla.</p></div>
+    <div class="bento">
+      <div class="card live">
+        <div><div class="big" id="counter">0</div><p>fotos tomadas en el mundo desde que abriste esta página (estimación)</p></div>
+        <p>Se calcula que en 2026 se tomarán cerca de <strong>2.2 billones</strong> de fotos: unas 69,800 cada segundo.</p>
+      </div>
+      <button class="card c-blue" data-fact="0"><span class="big">1826</span><small>Alrededor de este año nació la foto de cámara más antigua que se conserva.</small><span class="more">Ver historia →</span></button>
+      <button class="card c-gold" data-fact="1"><span class="big">US$<span data-count="12.4" data-dec="1">12.4</span> M</span><small>El precio récord de una fotografía en subasta.</small><span class="more">¿Cuál fue? →</span></button>
+      <button class="card c-teal" data-fact="2"><span class="big"><span data-count="0.01" data-dec="2">0.01</span> MP</span><small>La resolución de la cámara digital que Kodak probó en 1975.</small><span class="more">Conócela →</span></button>
+      <button class="card c-blue" data-fact="3"><span class="big"><span data-count="9">9</span> de 10</span><small>Más de nueve de cada diez fotos se toman hoy con un teléfono.</small><span class="more">¿Cómo pasó? →</span></button>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="head"><h2>Dos siglos en un rollo</h2><p>Desliza la película y toca cualquier cuadro para ampliar el momento.</p></div>
+    <div class="film-ctrl"><button class="btn" id="prevF" type="button" aria-label="Cuadros anteriores">←</button><button class="btn" id="nextF" type="button" aria-label="Cuadros siguientes">→</button></div>
+    <div class="film" id="film"></div>
+  </section>
+
+  <section id="laboratorio">
+    <div class="head"><h2>Laboratorio de exposición</h2><p>Juega con el triángulo de la exposición: apertura, velocidad e ISO. La escena reacciona como lo haría una cámara (simulación simplificada).</p></div>
+    <div class="lab">
+      <div class="stage" id="stage">
+        <div class="exposed" id="exposed">
+          <canvas id="labBg" aria-hidden="true"></canvas>
+          <canvas id="labMid" aria-hidden="true"></canvas>
+          <canvas id="spin" role="img" aria-label="Rehilete girando frente a un paisaje"></canvas>
+          <canvas id="labFg" aria-hidden="true"></canvas>
+        </div>
+        <div id="blown"></div>
+        <canvas id="noise" width="240" height="180" aria-hidden="true"></canvas>
+        <div class="readout"><span id="rA">f/4</span><span id="rS">1/250 s</span><span id="rI">ISO 100</span><span id="rE">0 EV</span></div>
+      </div>
+      <div class="card panel">
+        <div class="iris-row">
+          <svg id="iris" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+          <div style="flex:1;min-width:0"><div class="meter"><i id="needle"></i></div><p id="verdict" aria-live="polite" style="margin-top:12px"></p></div>
+        </div>
+        <div class="ctl"><label for="ap">Apertura <output id="oA"></output></label><input id="ap" type="range" min="0" max="8" value="3"><small>Número f bajo: entra más luz y el fondo se desenfoca.</small></div>
+        <div class="ctl"><label for="sh">Velocidad <output id="oS"></output></label><input id="sh" type="range" min="0" max="12" value="4"><small>Más lenta: entra más luz y el movimiento deja estela.</small></div>
+        <div class="ctl"><label for="iso">ISO <output id="oI"></output></label><input id="iso" type="range" min="0" max="7" value="0"><small>Más alto: imagen más clara, con más grano.</small></div>
+        <button class="btn" id="fix" type="button">Ajustar ISO por mí</button>
+      </div>
+    </div>
+    <div class="missions">
+      <div class="mission" id="m0"><b>Retrato suave</b><span>Exposición correcta con f/2.8 o menor.</span></div>
+      <div class="mission" id="m1"><b>Tiempo congelado</b><span>Exposición correcta a 1/1000 s o más rápido.</span></div>
+      <div class="mission" id="m2"><b>Estela de color</b><span>Exposición correcta a 1/15 s o más lento.</span></div>
+      <div class="mission" id="m3"><b>Todo nítido</b><span>Exposición correcta con f/11 o mayor.</span></div>
+    </div>
+  </section>
+
+  <section id="composicion">
+    <div class="head"><h2>El arte de componer</h2><p>Cinco recursos para guiar la mirada. Elige uno y observa cómo se dibuja su guía.</p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="comp"><div id="compStage"></div><div class="card" id="compText"></div></div>
+  </section>
+
+  <section id="maestros">
+    <div class="head"><h2>Miradas maestras</h2><p>Seis personas que cambiaron la forma de ver. Abre sus perfiles.</p></div>
+    <div class="masters" id="masters"></div>
+  </section>
+
+  <section id="mitos">
+    <div class="head"><h2>¿Mito o realidad?</h2><p>Piensa tu respuesta y voltea la tarjeta.</p></div>
+    <div class="flips" id="flips"></div>
+  </section>
+
+  <section id="reto">
+    <div class="head" style="align-items:center;text-align:center"><h2>Pon a prueba tu ojo</h2><p>Seis preguntas sobre lo que acabas de descubrir.</p></div>
+    <div class="card quiz"><div class="mono" id="qnum"></div><div class="qbar"><i id="qfill"></i></div><div id="qbody" aria-live="polite"></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Fuentes de las cifras recientes</strong>
+    <ul>
+      <li><a href="https://photutorial.com/photos-statistics/">Photutorial: estadísticas de fotos tomadas</a></li>
+      <li><a href="https://news.artnet.com/market/man-ray-print-tripled-record-photograph-auction-2115673">Artnet: récord de Man Ray en subasta</a></li>
+      <li><a href="https://www.hrc.utexas.edu/niepce-heliograph/">Harry Ransom Center: la heliografía de Niépce</a></li>
+      <li><a href="https://smarthistory.org/joseph-nicephore-niepce-view-from-the-window-at-le-gras">Smarthistory: Vista desde la ventana en Le Gras</a></li>
+    </ul>
+    <p>Las ilustraciones se generan en tu navegador; no son reproducciones de obras. Las cifras de volumen de fotos son estimaciones.</p>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="mTitle"><button id="close" type="button" aria-label="Cerrar">×</button><div id="mContent"></div></dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* ---------- Escenas dibujadas ---------- */
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const pal=()=>dark()
+ ?{sky:['#0b1640','#2c3d86','#8a5f9e','#e48c96'],sun:'#f4f1ff',m:['#4a4b86','#2f3567','#1c244c'],water:['#6a5a94','#182152'],fg:'#0a0f24',leaf:'#141c3a',star:true}
+ :{sky:['#6f98d6','#b7b4dd','#f6b7a4','#ffd68c'],sun:'#fff3c4',m:['#a98fba','#78699f','#4d4e7e'],water:['#f3bd9d','#5b6f9f'],fg:'#2a2a4a',leaf:'#3c4268',star:false};
+function rng(seed){return()=>(seed=(seed*16807)%2147483647)/2147483647}
+function size(c,ratio=Math.min(devicePixelRatio||1,2)){const w=c.clientWidth,h=c.clientHeight;c.width=w*ratio;c.height=h*ratio;const x=c.getContext('2d');x.setTransform(ratio,0,0,ratio,0,0);return[x,w,h]}
+const disc=(x,a,b,r,f)=>{x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=f;x.fill()};
+function ridge(x,W,base,amp,n,color,seed,taper){const r=rng(seed);x.beginPath();x.moveTo(-20,base);for(let i=0;i<=n;i++){const px=-20+(W+40)*i/n,h=amp*(i%2?.55+r()*.45:.08+r()*.3);x.lineTo(px,base-(taper?h*Math.min(1,(n-i)/3):h))}x.lineTo(W+20,base);x.closePath();x.fillStyle=color;x.fill()}
+function sky(x,W,H,p){
+  const g=x.createLinearGradient(0,0,0,H*.68);p.sky.forEach((c,i)=>g.addColorStop(i/3,c));x.fillStyle=g;x.fillRect(0,0,W,H);
+  const r=rng(7);
+  if(p.star)for(let i=0;i<140;i++)disc(x,r()*W,r()*H*.42,r()*1.3+.2,`rgba(255,255,255,${.25+r()*.7})`);
+  const sx=W*.7,sy=H*(p.star?.2:.4),s=Math.min(W,H)*.085;
+  const gl=x.createRadialGradient(sx,sy,0,sx,sy,s*4);gl.addColorStop(0,p.star?'rgba(220,215,255,.4)':'rgba(255,235,170,.8)');gl.addColorStop(1,'rgba(255,220,170,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
+  disc(x,sx,sy,s*(p.star?.7:1),p.sun);
+  for(let i=0;i<6;i++){const cx=r()*W,cy=H*(.08+r()*.3);for(let j=0;j<5;j++){x.beginPath();x.ellipse(cx+j*W*.022-W*.04,cy+(j%2)*4,W*.045,H*.012,0,0,7);x.fillStyle=p.star?'rgba(160,150,220,.14)':'rgba(255,255,255,.28)';x.fill()}}
+  ridge(x,W,H*.66,H*.3,11,p.m[0],11);ridge(x,W,H*.67,H*.2,15,p.m[1],23);
+}
+function lake(x,W,H,p){
+  const top=H*.66,g=x.createLinearGradient(0,top,0,H);g.addColorStop(0,p.water[0]);g.addColorStop(1,p.water[1]);x.fillStyle=g;x.fillRect(-20,top,W+40,H);
+  const r=rng(31);x.lineCap='round';
+  for(let i=0;i<110;i++){const y=top+3+r()*(H-top),sp=(y-top)/(H-top),len=8+sp*40*r(),px=r()<.5?W*.7+(r()-.5)*W*.2*(sp+.3):r()*W;x.strokeStyle=`rgba(255,${p.star?225:240},${p.star?255:210},${.12+r()*.35})`;x.lineWidth=1+sp*1.4;x.beginPath();x.moveTo(px,y);x.lineTo(px+len,y);x.stroke()}
+  ridge(x,W*.36,H*.675,H*.11,9,p.m[2],5,true);
+  for(let i=0;i<30;i++){const px=r()*W*.34,h=H*(.04+r()*.09)*Math.min(1,(W*.36-px)/(W*.12)),b=H*.67;x.fillStyle=p.leaf;x.beginPath();x.moveTo(px,b-h);x.lineTo(px+h*.26,b);x.lineTo(px-h*.26,b);x.fill()}
+}
+function balloon(x,cx,cy,r,colors){
+  x.save();x.beginPath();x.moveTo(cx,cy+r*1.35);x.bezierCurveTo(cx-r*.3,cy+r,cx-r,cy+r*.55,cx-r,cy);x.arc(cx,cy,r,Math.PI,0);x.bezierCurveTo(cx+r,cy+r*.55,cx+r*.3,cy+r,cx,cy+r*1.35);x.clip();
+  for(let i=0;i<7;i++){x.fillStyle=colors[i%colors.length];x.fillRect(cx-r+i*r*2/7,cy-r,r*2/7+1,r*2.5)}
+  const g=x.createRadialGradient(cx-r*.4,cy-r*.3,0,cx,cy,r*1.5);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(20,10,50,.3)');x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2.5);x.restore();
+  x.strokeStyle='rgba(30,25,55,.8)';x.lineWidth=1;x.beginPath();x.moveTo(cx-r*.22,cy+r*1.18);x.lineTo(cx-r*.13,cy+r*1.62);x.moveTo(cx+r*.22,cy+r*1.18);x.lineTo(cx+r*.13,cy+r*1.62);x.stroke();
+  x.fillStyle='#4a3148';x.fillRect(cx-r*.17,cy+r*1.6,r*.34,r*.24);
+}
+function meadow(x,W,H,p,seed,flowers=true){
+  x.fillStyle=p.fg;x.beginPath();x.moveTo(-20,H*.86);x.bezierCurveTo(W*.25,H*.78,W*.4,H*.99,W*.65,H*.95);x.bezierCurveTo(W*.8,H*.93,W*.9,H*.86,W+20,H*.9);x.lineTo(W+20,H+20);x.lineTo(-20,H+20);x.fill();
+  const r=rng(seed),cols=['#ffc266','#ff8f86','#f4f1ff','#8fd8cc'];
+  for(let i=0;i<190;i++){const px=r()*W,by=H*(.9+r()*.12),h=H*(.025+r()*.07);x.strokeStyle=p.fg;x.lineWidth=2;x.beginPath();x.moveTo(px,by);x.quadraticCurveTo(px+(r()-.5)*14,by-h*.7,px+(r()-.5)*28,by-h);x.stroke()}
+  if(flowers)for(let i=0;i<34;i++){const px=r()*W,py=H*(.91+r()*.08),s=2+r()*3.5,c=cols[i%4];for(let j=0;j<5;j++)disc(x,px+Math.cos(j*1.256)*s,py+Math.sin(j*1.256)*s,s*.75,c);disc(x,px,py,s*.6,'#7a4b2a')}
+}
+function photographer(x,a,b,s,c){
+  x.fillStyle=c;x.strokeStyle=c;x.lineCap='round';x.lineJoin='round';
+  const line=(pts,w)=>{x.lineWidth=w*s;x.beginPath();pts.forEach((q,i)=>x[i?'lineTo':'moveTo'](a+q[0]*s,b+q[1]*s));x.stroke()};
+  line([[-14,0],[-6,-30],[-2,-52]],8);line([[10,0],[7,-28],[-2,-52]],8);line([[-2,-52],[3,-82]],18);disc(x,a+7*s,b-99*s,10*s,c);
+  line([[2,-78],[18,-68],[27,-88]],6);
+  x.fillRect(a+17*s,b-103*s,24*s,16*s);x.fillRect(a+41*s,b-100*s,9*s,10*s);x.fillRect(a+21*s,b-108*s,9*s,5*s);
+}
+function paintHero(){
+  const p=pal();
+  const c=$('#heroSharp'),[x,W,H]=size(c);
+  sky(x,W,H,p);lake(x,W,H,p);
+  const u=Math.min(W/1100,H/560)+.15;
+  balloon(x,W*.18,H*.24,52*u,['#ff8f86','#ffe0a3','#e9685f']);
+  balloon(x,W*.47,H*.4,28*u,['#5fd0c3','#f4f1ff','#3a5cc4']);
+  balloon(x,W*.87,H*.17,34*u,['#ffc266','#8a5fb0','#fff0cf']);
+  x.strokeStyle=p.fg;x.lineWidth=1.6;[[.36,.2],[.39,.23],[.335,.245],[.58,.14],[.6,.17]].forEach(([a,b])=>{x.beginPath();x.moveTo(W*a-7,H*b-3);x.quadraticCurveTo(W*a-3,H*b-5,W*a,H*b);x.quadraticCurveTo(W*a+3,H*b-5,W*a+7,H*b-3);x.stroke()});
+  x.fillStyle=p.fg;x.beginPath();x.moveTo(W*.62,H);x.quadraticCurveTo(W*.7,H*.76,W*.82,H*.77);x.quadraticCurveTo(W*.95,H*.76,W+20,H*.84);x.lineTo(W+20,H+20);x.fill();
+  photographer(x,W*.78,H*.785,Math.max(.75,u),p.fg);
+  meadow(x,W,H,p,99);
+  const b=$('#heroBlur'),[bx,bw,bh]=size(b,1);bx.drawImage(c,0,0,bw,bh);
+}
+
+/* ---------- Visor ---------- */
+const vf=$('#vf'),pos={x:.78,y:.68},goal={x:.78,y:.68};let lastMove=-1e9,vfOn=true;
+function point(e){const r=vf.getBoundingClientRect();goal.x=Math.min(.96,Math.max(.04,(e.clientX-r.left)/r.width));goal.y=Math.min(.94,Math.max(.06,(e.clientY-r.top)/r.height));lastMove=performance.now()}
+vf.addEventListener('pointermove',e=>{if(e.target.id!=='shutter')point(e)});
+vf.addEventListener('pointerdown',e=>{if(e.target.id!=='shutter')point(e)});
+function moveFocus(t){
+  if(!calm&&t-lastMove>3500){goal.x=.5+.3*Math.sin(t/3100);goal.y=.54+.2*Math.sin(t/2300)}
+  const dx=goal.x-pos.x,dy=goal.y-pos.y;pos.x+=dx*(calm?1:.09);pos.y+=dy*(calm?1:.09);
+  vf.style.setProperty('--x',pos.x*100+'%');vf.style.setProperty('--y',pos.y*100+'%');
+  $('#fbox').classList.toggle('lock',Math.hypot(dx,dy)<.012);
+}
+let count=0,soundOn=true,audio;
+function click(){
+  if(!soundOn)return;
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();
+    [0,.13].forEach(d=>{const n=audio.sampleRate*.045,buf=audio.createBuffer(1,n,audio.sampleRate),a=buf.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,5);const s=audio.createBufferSource(),g=audio.createGain();g.gain.value=.25;s.buffer=buf;s.connect(g).connect(audio.destination);s.start(audio.currentTime+d)})}catch{}
+}
+function snap(fx,fy,label,isNew){
+  const src=$('#heroSharp');if(!src.width)return;
+  const w=Math.min(src.width*.46,src.height*.75*4/3),h=w*.75,o=document.createElement('canvas');o.width=640;o.height=480;
+  const sx=Math.max(0,Math.min(src.width-w,fx*src.width-w/2)),sy=Math.max(0,Math.min(src.height-h,fy*src.height-h/2));
+  o.getContext('2d').drawImage(src,sx,sy,w,h,0,0,640,480);
+  const url=o.toDataURL('image/jpeg',.85),b=document.createElement('button');
+  b.type='button';b.className='polaroid'+(isNew?' new':'');b.style.setProperty('--tilt',(Math.random()*8-4).toFixed(1)+'deg');
+  b.innerHTML=`<img src="${url}" alt="${label}"><span>${label}</span>`;
+  b.onclick=()=>openModal(`<div class="m-top" style="--h:225"><h3 id="mTitle">${label}</h3></div><div class="m-body"><img src="${url}" alt="${label}"><p class="mono">f/1.8 · 1/500 s · ISO 100 · 50 mm</p></div>`);
+  const roll=$('#roll');roll.prepend(b);while(roll.children.length>10)roll.lastChild.remove();
+  if(isNew)roll.scrollTo({left:0,behavior:'smooth'});
+}
+$('#shutter').onclick=()=>{
+  vf.classList.remove('fire');void vf.offsetWidth;vf.classList.add('fire');click();
+  setTimeout(()=>{count++;snap(pos.x,pos.y,'Tu foto n.º '+count,true);$('#shots').textContent=(count<36?36-count+' disponibles':'¡Rollo lleno! Ahora es digital')},330);
+};
+$('#sound').onclick=e=>{soundOn=!soundOn;e.target.textContent='Sonido: '+(soundOn?'sí':'no');e.target.setAttribute('aria-pressed',soundOn)};
+
+/* ---------- Modal ---------- */
+const modal=$('#modal');
+function openModal(html){
+  $('#mContent').innerHTML=html;modal.classList.remove('closing');
+  if(!modal.open){modal.showModal();document.documentElement.style.overflow='hidden'}
+  modal.scrollTop=0;
+}
+let closing;
+function closeModal(){if(!modal.open||closing)return;modal.classList.add('closing');closing=setTimeout(()=>{modal.close();closing=null},calm?0:240)}
+modal.addEventListener('close',()=>{modal.classList.remove('closing');document.documentElement.style.overflow=''});
+modal.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+$('#close').onclick=closeModal;
+const sheet=(h,big,title,paras,tip)=>`<div class="m-top" style="--h:${h}">${big?`<span class="big">${big}</span>`:''}<h3 id="mTitle">${title}</h3></div><div class="m-body">${paras.map(p=>`<p>${p}</p>`).join('')}${tip?`<p class="tip">${tip}</p>`:''}</div>`;
+
+const facts=[
+ [220,'1826–27','La vista desde una ventana',['Joseph Nicéphore Niépce capturó desde su casa en Le Gras, Francia, la imagen de cámara más antigua que se conserva. La logró sobre una placa de peltre de apenas 16.7 × 20.3 cm.','La exposición probablemente duró varios días. Por eso la luz del sol parece caer sobre ambos lados de los edificios.'],'La placa se conserva en el Harry Ransom Center, en Austin, Texas. Se anunció que en 2027, por los 200 años de la fotografía, se exhibirá en Francia y en Austin.'],
+ [345,'US$12.4 M','«Le Violon d’Ingres», de Man Ray',['La obra surrealista de 1924 muestra la espalda de la modelo Kiki de Montparnasse con las aberturas de un violín.','Se vendió en Christie’s, Nueva York, en mayo de 2022. Superó ampliamente su estimación de 5 a 7 millones de dólares.'],'Es una copia de época: en el mercado importan mucho la antigüedad, la rareza y la historia de cada impresión.'],
+ [175,'0.01 MP','La primera cámara digital de Kodak',['El ingeniero Steven Sasson armó en 1975 un prototipo que registraba imágenes en blanco y negro de 100 × 100 píxeles.','Pesaba alrededor de 3.6 kg y tardaba 23 segundos en guardar cada foto en un casete.'],'Un teléfono con 12 MP registra 1,200 veces más píxeles que aquel prototipo.'],
+ [260,'9 de 10','El teléfono se volvió la cámara',['En el año 2000 salió en Japón el J-SH04 de Sharp, uno de los primeros teléfonos con cámara integrada que permitía enviar fotos.','Dos décadas después, la gran mayoría de las fotos del mundo se toman con un teléfono.'],'Consejo: limpia el lente antes de disparar. Una huella de dedo es la causa de muchas fotos «con neblina».']
+];
+$$('[data-fact]').forEach(b=>b.onclick=()=>openModal(sheet(...facts[b.dataset.fact])));
+$$('button.card').forEach(c=>{if(calm)return;c.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--rx',(0.5-y)*7+'deg');c.style.setProperty('--ry',(x-0.5)*7+'deg')})});
+
+/* ---------- Historia ---------- */
+const history=[
+ [1826,'La primera imagen que perdura','Niépce fija la vista desde su ventana con un proceso que llamó heliografía, «escritura del sol».','Usó betún de Judea, un material que se endurece con la luz.'],
+ [1839,'El daguerrotipo sale al mundo','Francia presenta el invento de Louis Daguerre y lo libera para el público. Cada daguerrotipo era una pieza única sobre una placa plateada.','El 19 de agosto, fecha del anuncio de los detalles, hoy es el Día Mundial de la Fotografía. En diciembre de ese año Jean Prelier Dudoille ya hacía daguerrotipos en Veracruz.'],
+ [1843,'Un libro hecho con luz','La botánica Anna Atkins publica estudios de algas ilustrados con cianotipos, considerados el primer libro ilustrado con fotografías.','El cianotipo produce un intenso azul de Prusia y todavía se practica en talleres.'],
+ [1861,'Llega el color','El físico James Clerk Maxwell demuestra la fotografía en color combinando tres tomas con filtros rojo, verde y azul. Thomas Sutton hizo las placas.','El sujeto fue un listón de tela escocesa. Tu pantalla usa el mismo principio de tres colores.'],
+ [1878,'El caballo que voló','Eadweard Muybridge usa una fila de cámaras para estudiar el galope y muestra que, por un instante, las cuatro patas quedan en el aire.','Sus secuencias fueron un paso decisivo hacia el cine.'],
+ [1888,'Fotografía para cualquiera','George Eastman lanza la cámara Kodak, cargada con película para 100 fotos. Al terminar, se enviaba a la fábrica para revelarla.','Su lema en inglés prometía: tú aprietas el botón y nosotros hacemos el resto.'],
+ [1935,'La era Kodachrome','Kodak presenta una película en color que se volvió legendaria por su riqueza y durabilidad.','Dejó de fabricarse en 2009.'],
+ [1948,'Revelado en la mano','Sale a la venta la primera cámara instantánea de Polaroid, creada por Edwin Land.','Land contó que la idea surgió cuando su hija preguntó por qué no podía ver la foto de inmediato.'],
+ [1968,'La Tierra amanece','El astronauta William Anders fotografía la Tierra asomando sobre el horizonte lunar durante la misión Apolo 8.','La imagen, conocida como «Earthrise», se volvió un símbolo ambiental.'],
+ [1975,'Nace la foto digital portátil','Steven Sasson construye en Kodak un prototipo de cámara digital.','La primera foto tardó 23 segundos en grabarse.'],
+ [2000,'Cámara en el bolsillo','Los teléfonos con cámara llegan al mercado japonés y cambian para siempre cómo compartimos la vida diaria.','Hoy el teléfono es la cámara más usada del planeta.']
+];
+const film=$('#film');
+history.forEach(([y,t],i)=>{const b=document.createElement('button');b.type='button';b.className='frame';b.innerHTML=`<div style="--h:${(215+i*31)%360}"><b>${y}</b><span><em>CUADRO ${String(i+1).padStart(2,'0')}</em>${t}</span></div>`;b.onclick=()=>{if(!dragged)showYear(i)};film.append(b)});
+function showYear(i){
+  const [y,t,d,tip]=history[i];
+  openModal(sheet((215+i*31)%360,y,t,[d],tip)+`<div class="m-nav"><button class="btn" data-go="${i-1}" ${i?'':'style="visibility:hidden"'}>← Anterior</button><button class="btn primary" data-go="${i+1}" ${i<history.length-1?'':'style="visibility:hidden"'}>Siguiente →</button></div>`);
+  $$('[data-go]').forEach(b=>b.onclick=()=>showYear(+b.dataset.go));
+}
+$('#prevF').onclick=()=>film.scrollBy({left:-488,behavior:'smooth'});
+$('#nextF').onclick=()=>film.scrollBy({left:488,behavior:'smooth'});
+let down=null,dragged=false;
+film.addEventListener('pointerdown',e=>{dragged=false;if(e.pointerType==='mouse')down={x:e.clientX,s:film.scrollLeft}});
+addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-down.x;if(Math.abs(d)>6){dragged=true;film.classList.add('drag');film.scrollLeft=down.s-d}});
+addEventListener('pointerup',()=>{down=null;film.classList.remove('drag');setTimeout(()=>dragged=false,0)});
+
+/* ---------- Laboratorio ---------- */
+const AP=['1.4','2','2.8','4','5.6','8','11','16','22'],SH=['1/4000','1/2000','1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8','1/4','1/2','1'],ISO=[100,200,400,800,1600,3200,6400,12800];
+const ap=$('#ap'),sh=$('#sh'),iso=$('#iso');
+let angle=0,irisNow=null,done=store.get('luz-retos')||[];
+function paintLab(){
+  const p=pal();
+  let [x,W,H]=size($('#labBg'));sky(x,W,H,p);
+  [x,W,H]=size($('#labMid'));lake(x,W,H,p);balloon(x,W*.2,H*.3,W*.055,['#ff8f86','#ffe0a3','#e9685f']);
+  [x,W,H]=size($('#labFg'));meadow(x,W,H*1.01,p,57);
+  size($('#spin'));drawSpin();
+}
+function drawSpin(){
+  const c=$('#spin'),x=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;if(!W)return;
+  x.clearRect(0,0,W,H);
+  const cx=W*.58,cy=H*.46,R=Math.min(W,H)*.23,p=pal();
+  x.strokeStyle='#8b5a3c';x.lineWidth=R*.08;x.lineCap='round';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-R*.18,H*1.02);x.stroke();
+  /* giro de 2 vueltas por segundo durante el tiempo de exposición */
+  const t=Math.pow(2,+sh.value-12),sweep=Math.min(Math.PI*2,t*Math.PI*4),n=Math.max(1,Math.min(60,Math.ceil(sweep/.045)));
+  const cols=['#ff6f66','#ffc247','#35c2b2','#5b7ff0','#b66ad6','#ff9a4a'];
+  for(let k=0;k<n;k++){
+    x.save();x.translate(cx,cy);x.rotate(angle-sweep*(n>1?k/(n-1):0));x.globalAlpha=n>1?Math.min(.8,2.6/n):1;
+    cols.forEach((col,i)=>{x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(R,-R*.04);x.quadraticCurveTo(R*.92,R*.52,R*.42,R*.46);x.closePath();x.fillStyle=col;x.fill();x.beginPath();x.moveTo(0,0);x.lineTo(R,-R*.04);x.lineTo(R*.52,R*.14);x.closePath();x.fillStyle='rgba(255,255,255,.42)';x.fill()});
+    x.restore();
+  }
+  disc(x,cx,cy,R*.09,'#fff6df');disc(x,cx,cy,R*.04,'#8b5a3c');
+}
+function drawIris(r){
+  const n=7;let blades='',hole=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+r/40;hole.push([Math.cos(a)*r,Math.sin(a)*r])}
+  hole.forEach((q,i)=>{const nx=hole[(i+1)%n],dx=nx[0]-q[0],dy=nx[1]-q[1],l=Math.hypot(dx,dy)||1;
+    const ux=dx/l,uy=dy/l,b=q[0]*ux+q[1]*uy,k=-b+Math.sqrt(Math.max(0,b*b-(q[0]**2+q[1]**2)+46*46));
+    blades+=`<line x1="${q[0]}" y1="${q[1]}" x2="${q[0]+ux*k}" y2="${q[1]+uy*k}"/>`});
+  $('#iris').innerHTML=`<circle r="48" fill="#202945"/><polygon points="${hole.join(' ')}" style="fill:var(--gold)"/><g stroke="#8593c4" stroke-width="1.3">${blades}</g><circle r="47" fill="none" stroke="#8593c4" stroke-width="2"/>`;
+}
+const irisTarget=()=>6+34*Math.pow(1-ap.value/8,1.5);
+function lab(){
+  const a=+ap.value,s=+sh.value,i=+iso.value;
+  const stops=12-((a+1)+(12-s)-i);
+  $('#oA').textContent='f/'+AP[a];$('#oS').textContent=SH[s]+' s';$('#oI').textContent=ISO[i];
+  $('#rA').textContent='f/'+AP[a];$('#rS').textContent=SH[s]+' s';$('#rI').textContent='ISO '+ISO[i];$('#rE').textContent=(stops>0?'+':'')+stops+' EV';
+  ap.setAttribute('aria-valuetext','f '+AP[a]);sh.setAttribute('aria-valuetext',SH[s]+' segundos');iso.setAttribute('aria-valuetext','ISO '+ISO[i]);
+  $('#exposed').style.filter=`brightness(${Math.min(2.6,Math.pow(2,stops*.45)).toFixed(3)}) contrast(${stops>0?Math.max(.6,1-stops*.07):1})`;
+  $('#blown').style.opacity=stops>0?Math.min(.94,stops*stops*.04):0;
+  const blur=$('#stage').clientWidth*.016*Math.pow(Math.SQRT2,-a);
+  $('#labBg').style.filter=`blur(${blur.toFixed(2)}px)`;$('#labMid').style.filter=`blur(${(blur*.7).toFixed(2)}px)`;$('#labFg').style.filter=`blur(${(blur*.8).toFixed(2)}px)`;
+  $('#noise').style.opacity=[0,.07,.14,.24,.36,.5,.68,.9][i];
+  $('#needle').style.left=Math.max(1,Math.min(99,50+stops*8.5))+'%';
+  const n=Math.abs(stops),u=n===1?' paso':' pasos';
+  $('#verdict').textContent=stops===0?'Exposición correcta. ¡Dispara!':stops>0?`Sobreexpuesta por ${n}${u}: hay demasiada luz.`:`Subexpuesta por ${n}${u}: falta luz.`;
+  const ok=[a<=2,s<=2,s>=8,a>=6];
+  ok.forEach((v,k)=>{if(v&&stops===0&&touched&&!done.includes(k)){done.push(k);store.set('luz-retos',done)}$('#m'+k).classList.toggle('done',done.includes(k))});
+  if(irisNow===null){irisNow=irisTarget();drawIris(irisNow)}
+  if(calm){irisNow=irisTarget();drawIris(irisNow);drawSpin()}
+}
+let touched=false;
+[ap,sh,iso].forEach(el=>el.addEventListener('input',()=>{touched=true;lab()}));
+$('#fix').onclick=()=>{
+  touched=true;const need=(+ap.value+1)+(12-+sh.value)-12;
+  iso.value=Math.max(0,Math.min(7,need));lab();
+  if(need<0||need>7)$('#verdict').textContent=need<0?'Ni con ISO 100 alcanza: usa una velocidad más rápida o cierra la apertura.':'Ni con el ISO máximo alcanza: abre más la apertura o usa una velocidad más lenta.';
+};
+(()=>{const c=$('#noise'),x=c.getContext('2d'),d=x.createImageData(240,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=v+(Math.random()-.5)*90;d.data[i+1]=v;d.data[i+2]=v+(Math.random()-.5)*90;d.data[i+3]=255}x.putImageData(d,0,0)})();
+
+/* ---------- Composición ---------- */
+const stops=(id,cols)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${cols.map((c,i)=>`<stop offset="${i/(cols.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const gl=d=>`<path class="guide" pathLength="1" d="${d}"/>`;
+function spiral(){
+  let x=0,y=0,w=809,h=500,d='M0 500';
+  for(let i=0;i<10;i++){const k=i%4;
+    if(k===0){d+=`A${h} ${h} 0 0 1 ${x+h} ${y}`;x+=h;w-=h}
+    else if(k===1){d+=`A${w} ${w} 0 0 1 ${x+w} ${y+w}`;y+=w;h-=w}
+    else if(k===2){d+=`A${h} ${h} 0 0 1 ${x+w-h} ${y+h}`;w-=h}
+    else{d+=`A${w} ${w} 0 0 1 ${x} ${y+h-w}`;h-=w}}
+  return{d,ex:x+w/2,ey:y+h/2};
+}
+const sp=spiral();
+const petals=(cx,cy,r,c,n=12)=>Array.from({length:n},(_,i)=>`<ellipse cx="${cx}" cy="${cy-r}" rx="${r*.36}" ry="${r}" fill="${c}" transform="rotate(${i*360/n} ${cx} ${cy})"/>`).join('')+`<circle cx="${cx}" cy="${cy}" r="${r*.6}" fill="#8a4a2c"/>`;
+const comps=[
+ {n:'Regla de tercios',t:'Divide la imagen en nueve partes iguales. Coloca lo importante sobre las líneas o en sus cruces: el resultado suele sentirse más dinámico que al centrarlo.',tip:'Activa la cuadrícula en la cámara de tu teléfono.',
+  art:`<defs>${stops('a',['#6f98d6','#ffd09a'])}</defs><rect width="809" height="500" fill="url(#a)"/><circle cx="270" cy="300" r="34" fill="#fff3c4"/><rect y="333" width="809" height="167" fill="#37668a"/><path d="M430 500Q470 360 539 345Q620 355 700 500Z" fill="#2f3157"/><path d="M522 350L528 176H551L557 350Z" fill="#fbf7f0"/><path d="M525 262h30l1 28h-32z" fill="#e9685f"/><rect x="524" y="154" width="31" height="23" fill="#ffd36b"/><path d="M518 155L539 132L561 155Z" fill="#c94b52"/><path d="M539 165L330 118V210Z" fill="#fff3c4" opacity=".25"/>`,
+  g:gl('M269.7 0V500')+gl('M539.3 0V500')+gl('M0 166.7H809')+gl('M0 333.3H809')+[[269.7,166.7],[539.3,166.7],[269.7,333.3],[539.3,333.3]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="#ffc266"/>`).join('')},
+ {n:'Espiral áurea',t:'Basada en la proporción áurea (cerca de 1.618), la curva lleva la mirada desde el exterior hasta un punto de interés.',tip:'Úsala como inspiración y confía también en tu intuición.',
+  art:`<defs>${stops('b',['#1f6f6a','#164553'])}</defs><rect width="809" height="500" fill="url(#b)"/>${[[90,380,70],[220,90,46],[420,440,38],[740,80,34]].map(([a,b,r])=>`<ellipse cx="${a}" cy="${b}" rx="${r*1.6}" ry="${r*.7}" fill="#3f9b83" opacity=".5" transform="rotate(-32 ${a} ${b})"/>`).join('')}${petals(sp.ex,sp.ey,42,'#ffc247',16)}`,
+  g:gl(sp.d)},
+ {n:'Líneas guía',t:'Caminos, ríos, cercas o sombras funcionan como flechas naturales que conducen los ojos hacia el protagonista.',tip:'Agáchate: un punto de vista bajo hace las líneas más poderosas.',
+  art:`<defs>${stops('c',['#4d4e90','#f29c8c','#ffd68c'])}</defs><rect width="809" height="500" fill="url(#c)"/><path d="M0 270L180 190L330 260L480 175L640 255L809 200V290H0Z" fill="#6c5f96"/><rect y="270" width="809" height="230" fill="#3c6a62"/><path d="M40 500L396 270H413L770 500Z" fill="#35395c"/><path d="M401 500L404 270H406L420 500Z" fill="#ffd36b" stroke="#35395c" stroke-width="2"/><circle cx="405" cy="232" r="13" fill="#202444"/><path d="M393 271Q405 224 418 271Z" fill="#202444"/>`,
+  g:gl('M20 500L405 258')+gl('M790 500L405 258')+gl('M0 340L405 258')+gl('M809 340L405 258')+'<circle cx="405" cy="250" r="36" class="guide" pathLength="1"/>'},
+ {n:'Simetría',t:'Un reflejo o una arquitectura equilibrada transmiten calma y orden. Aquí centrar sí funciona.',tip:'Rompe la simetría con un pequeño elemento para añadir interés.',
+  art:`<defs>${stops('d',['#58a7b8','#ffe0b5'])}${stops('e',['#c9b9a8','#2e6377'])}</defs><rect width="809" height="250" fill="url(#d)"/><rect y="250" width="809" height="250" fill="url(#e)"/><path d="M90 250L404 50L719 250Z" fill="#55588c"/><path d="M342 90L404 50L467 90L435 83L420 105L398 82L376 100Z" fill="#fff"/><path d="M90 250L404 450L719 250Z" fill="#55588c" opacity=".55"/><path d="M342 410L404 450L467 410L435 417L420 395L398 418L376 400Z" fill="#fff" opacity=".5"/>${[40,95,150,660,715,770].map(a=>`<path d="M${a} 170L${a+28} 250H${a-28}Z" fill="#234d4c"/><path d="M${a} 330L${a+28} 250H${a-28}Z" fill="#234d4c" opacity=".55"/>`).join('')}`,
+  g:gl('M404.5 0V500')+gl('M0 250H809')},
+ {n:'Marco natural',t:'Ventanas, arcos o ramas rodean al sujeto, añaden profundidad y le dicen al ojo hacia dónde mirar.',tip:'Prueba desenfocar el marco para separarlo del fondo.',
+  art:`<defs>${stops('f',['#78b2e0','#ffdcae'])}</defs><rect width="809" height="500" fill="url(#f)"/><circle cx="505" cy="180" r="38" fill="#fff6cf"/><rect y="340" width="809" height="160" fill="#4f8d7b"/><path d="M335 345V245H365V218L390 190L415 218V245H455V345Z" fill="#c9656a"/><path d="M380 345v-45a15 15 0 0 1 30 0v45z" fill="#4a2d45"/><path fill-rule="evenodd" fill="#2c2848" d="M0 0H809V500H0ZM210 460V230C210 -5 600 -5 600 230V460Z"/>${[[40,80],[80,200],[40,340],[760,100],[720,250],[765,380],[130,45],[680,40]].map(([a,b])=>`<rect x="${a-26}" y="${b-15}" width="52" height="30" rx="5" fill="#3d3860"/>`).join('')}`,
+  g:gl('M210 460V230C210 -5 600 -5 600 230V460Z')}
+];
+function showComp(i){
+  const c=comps[i];
+  $$('#tabs button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  const st=$('#compStage');st.classList.remove('noguide');
+  st.innerHTML=`<svg viewBox="0 0 809 500" role="img" aria-label="Ilustración de ${c.n}">${c.art}<g class="guides">${c.g}</g></svg>`;
+  $('#compText').innerHTML=`<h3>${c.n}</h3><p>${c.t}</p><p><strong style="color:var(--ink)">Truco:</strong> ${c.tip}</p><button class="btn" type="button" id="gt">Ocultar guía</button>`;
+  $('#gt').onclick=e=>{const off=st.classList.toggle('noguide');e.target.textContent=off?'Mostrar guía':'Ocultar guía'};
+}
+comps.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.setAttribute('role','tab');b.textContent=c.n;b.onclick=()=>showComp(i);$('#tabs').append(b)});
+showComp(0);
+
+/* ---------- Maestros ---------- */
+const masters=[
+ ['HC','Henri Cartier-Bresson','Francia · 1908–2004','El instante decisivo',215,['Buscaba el segundo exacto en que forma y emoción se alinean. Trabajaba con una discreta cámara Leica.','En 1947 fue cofundador de la agencia Magnum junto con Robert Capa, David Seymour y George Rodger.'],'Reto: quédate cinco minutos en una esquina interesante y espera a que la escena se complete.'],
+ ['DL','Dorothea Lange','Estados Unidos · 1895–1965','El rostro de la Gran Depresión',12,['Documentó para el gobierno estadounidense la vida de familias desplazadas por la crisis de los años treinta.','Su retrato «Madre migrante» (1936) es una de las imágenes más reconocidas del siglo XX.'],'Reto: antes de retratar a alguien, conversa y pide permiso.'],
+ ['AA','Ansel Adams','Estados Unidos · 1902–1984','Paisajes en mil grises',190,['Célebre por sus paisajes en blanco y negro de Yosemite y su defensa de la naturaleza.','Desarrolló con Fred Archer el Sistema de Zonas para controlar con precisión la exposición y el revelado.'],'Reto: fotografía en blanco y negro y busca el negro más profundo y el blanco más limpio.'],
+ ['MÁ','Manuel Álvarez Bravo','México · 1902–2002','La poesía de lo cotidiano',32,['Figura fundamental de la fotografía mexicana. Convirtió calles, oficios y objetos comunes en imágenes llenas de misterio.','Entre sus obras destaca «La buena fama durmiendo». Vivió cien años.'],'Reto: encuentra algo sorprendente a menos de cien pasos de tu casa.'],
+ ['GI','Graciela Iturbide','México · 1942','Ritual, identidad y mirada',292,['Fue asistente de Álvarez Bravo. Su trabajo en Juchitán, Oaxaca, dio origen a «Nuestra Señora de las Iguanas» (1979).','En 2025 recibió el Premio Princesa de Asturias de las Artes.'],'Reto: documenta una tradición de tu comunidad con respeto y paciencia.'],
+ ['VM','Vivian Maier','Estados Unidos · 1926–2009','El talento escondido',155,['Trabajó como niñera durante décadas y fotografió las calles de Chicago y Nueva York casi en secreto.','Su obra salió a la luz a partir de 2007, cuando John Maloof compró en una subasta cajas con sus negativos. Dejó más de 100,000.'],'Reto: haz un autorretrato usando un reflejo o tu sombra.']
+];
+masters.forEach(([ini,name,life,tag,h,p,tip])=>{const b=document.createElement('button');b.type='button';b.className='card master';b.innerHTML=`<div class="art" style="--h:${h}" aria-hidden="true"><b>${ini}</b></div><div class="txt"><h3>${name}</h3><small>${life}</small><span class="more">${tag} →</span></div>`;b.onclick=()=>openModal(sheet(h,'',name,[`<strong>${tag}.</strong> ${life}`,...p],tip));$('#masters').append(b);
+  if(!calm)b.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.style.setProperty('--mx',x*100+'%');b.style.setProperty('--my',y*100+'%');b.style.setProperty('--rx',(0.5-y)*6+'deg');b.style.setProperty('--ry',(x-0.5)*6+'deg')})});
+
+/* ---------- Mitos ---------- */
+[
+ ['Más megapíxeles siempre significan mejores fotos.','Mito','La luz, el lente, el tamaño del sensor y el procesamiento pesan muchísimo en la calidad final.'],
+ ['En la Luna se quedaron cámaras fotográficas.','Realidad','Los astronautas del programa Apolo dejaron cámaras Hasselblad para ahorrar peso y regresaron con la película.'],
+ ['La fotografía en color es un invento del siglo XX.','Mito','Maxwell la demostró en 1861. Lo que llegó en el siglo XX fue su uso práctico y popular.'],
+ ['La primera foto se expuso en unos pocos segundos.','Mito','La heliografía de Niépce probablemente necesitó varios días frente a la luz.'],
+ ['Los «ojos rojos» vienen del flash reflejado en la retina.','Realidad','La luz entra por la pupila dilatada y regresa teñida por los vasos sanguíneos del fondo del ojo.'],
+ ['La hora dorada ocurre cerca del amanecer y del atardecer.','Realidad','El sol bajo atraviesa más atmósfera y produce una luz cálida y suave, ideal para retratos.']
+].forEach(([q,v,e])=>{const b=document.createElement('button');b.type='button';b.className='flip';b.setAttribute('aria-pressed','false');b.innerHTML=`<span><span class="face front">${q}<em>Toca para voltear ↻</em></span><span class="face back" aria-hidden="true"><strong>${v}</strong><span>${e}</span><small>Toca para regresar</small></span></span>`;b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.front').setAttribute('aria-hidden',on);b.querySelector('.back').setAttribute('aria-hidden',!on)};$('#flips').append(b)});
+
+/* ---------- Quiz ---------- */
+const Q=[
+ ['¿Qué significan las raíces griegas de «fotografía»?',['Imagen en movimiento','Escribir o dibujar con luz','Memoria de papel'],1,'Phōs es luz y graphé, escritura o dibujo.'],
+ ['¿Qué ajuste usas para desenfocar el fondo en un retrato?',['Un número f bajo, como f/1.8','Un número f alto, como f/16','Una velocidad muy lenta'],0,'Una apertura amplia reduce la profundidad de campo.'],
+ ['Quieres congelar un colibrí en pleno vuelo. ¿Qué velocidad ayuda más?',['1/15 s','1 s','1/4000 s'],2,'Cuanto más breve la exposición, menos se mueve el sujeto mientras entra la luz.'],
+ ['¿Quién capturó la foto de cámara más antigua que se conserva?',['Louis Daguerre','Joseph Nicéphore Niépce','George Eastman'],1,'Niépce la realizó hacia 1826 o 1827.'],
+ ['¿Qué suele ocurrir al subir mucho el ISO?',['Aparece más ruido o grano','El fondo se desenfoca','Las líneas se tuercen'],0,'Se amplifica la señal y con ella el ruido se vuelve visible.'],
+ ['¿Quién es conocido por «el instante decisivo»?',['Ansel Adams','Man Ray','Henri Cartier-Bresson'],2,'La expresión quedó unida a su forma de trabajar.']
+];
+let qi=0,score=0;
+function ask(){
+  const body=$('#qbody');body.style.animation='none';void body.offsetWidth;body.style.animation='';
+  $('#qfill').style.width=qi/Q.length*100+'%';
+  if(qi===Q.length){
+    $('#qnum').textContent='Resultado';
+    const msg=score===6?'Ojo de maestro. Enfoque perfecto.':score>=4?'Muy buena mirada. Te faltó un pequeño ajuste.':'Todo rollo empieza con una prueba. Explora y vuelve a intentarlo.';
+    body.innerHTML=`<div class="big">${score} de ${Q.length}</div><p style="margin:12px 0 20px">${msg}</p><button class="btn primary" type="button" id="again">Jugar otra vez</button>`;
+    $('#again').onclick=()=>{qi=0;score=0;ask()};return;
+  }
+  const [q,o,c,why]=Q[qi];$('#qnum').textContent=`Pregunta ${qi+1} de ${Q.length} · aciertos: ${score}`;
+  body.innerHTML=`<h3>${q}</h3><div class="opts">${o.map((t,i)=>`<button class="btn" type="button" data-o="${i}">${t}</button>`).join('')}</div><div id="fb"></div>`;
+  $$('[data-o]').forEach(b=>b.onclick=()=>{
+    const pick=+b.dataset.o;if(pick===c)score++;
+    $$('[data-o]').forEach((k,i)=>{k.disabled=true;if(i===c)k.classList.add('ok')});if(pick!==c)b.classList.add('no');
+    $('#fb').innerHTML=`<p style="margin-bottom:14px"><strong>${pick===c?'¡Correcto!':'Casi.'}</strong> ${why}</p><button class="btn primary" type="button" id="nx">${qi===Q.length-1?'Ver resultado':'Siguiente pregunta'}</button>`;
+    $('#nx').onclick=()=>{qi++;ask()};
+  });
+}
+ask();
+
+/* ---------- Tema, navegación y animación ---------- */
+function themeLabel(){$('#themeBtn span').textContent=dark()?'Hora dorada':'Hora azul';$('#themeBtn').setAttribute('aria-label','Cambiar a tema '+(dark()?'claro, hora dorada':'oscuro, hora azul'))}
+function repaint(){themeLabel();paintHero();paintLab();lab();$('#roll').innerHTML='';[[.8,.62,'Ejemplo: el fotógrafo'],[.19,.35,'Ejemplo: globo'],[.68,.4,'Ejemplo: la luz'],[.2,.68,'Ejemplo: la orilla']].reverse().forEach(a=>snap(...a))}
+$('#themeBtn').onclick=()=>{const next=dark()?'light':'dark';if(document.startViewTransition&&!calm)document.startViewTransition(()=>{document.documentElement.dataset.theme=next});else document.documentElement.dataset.theme=next};
+let shownDark=null;
+function themeChanged(){requestAnimationFrame(()=>{if(dark()!==shownDark){shownDark=dark();const mine=[...$$('#roll .polaroid')].filter(b=>b.textContent.startsWith('Tu foto')).reverse();repaint();mine.forEach(b=>{b.classList.remove('new');$('#roll').prepend(b)})}})}
+new MutationObserver(themeChanged).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeChanged);
+let lastW=innerWidth,rt;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;paintHero();paintLab();lab()}},150)});
+
+$$('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});
+const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#progress').style.transform=`scaleX(${m>0?scrollY/m:0})`;
+  let cur='';$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});
+
+let labOn=false;
+new IntersectionObserver(es=>vfOn=es[0].isIntersecting).observe(vf);
+new IntersectionObserver(es=>labOn=es[0].isIntersecting).observe($('#stage'));
+
+if(!calm){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+    el.classList.add('reveal');el.addEventListener('animationend',ev=>{if(ev.animationName==='reveal')el.classList.remove('reveal')});
+    el.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,d=+(n.dataset.dec||0),t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/1500);n.textContent=(to*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(step)})(t0)})}),{threshold:.12});
+  $$('section .head,.bento>*,.film,.lab>*,.mission,.comp,.masters>*,.flips>*,.quiz').forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.style.animationDelay=(i%4)*70+'ms';io.observe(el)}});
+}
+
+const start=performance.now();let prev=start,grain=0;
+function loop(t){
+  const dt=Math.min(.05,(t-prev)/1000);prev=t;
+  $('#counter').textContent=Math.floor(Math.max(0,t-start)/1000*69800).toLocaleString('es-MX');
+  if(vfOn)moveFocus(t);
+  if(labOn){
+    if(!calm){angle+=dt*2.4;drawSpin();if(t-grain>70){grain=t;$('#noise').style.transform=`scale(1.12) translate(${Math.random()*8-4}%,${Math.random()*8-4}%)`}}
+    const goalR=irisTarget();if(Math.abs(goalR-irisNow)>.1){irisNow+=(goalR-irisNow)*.14;drawIris(irisNow)}
+  }
+  requestAnimationFrame(loop);
+}
+shownDark=dark();repaint();onScroll();requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>
